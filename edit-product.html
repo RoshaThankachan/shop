@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Product - DressShop Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 5 and Material Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-md">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center" href="index.html">
+      <span class="material-icons m-1">shopping_bag</span> DressShop
+    </a>
+    <div>
+      <a class="btn btn-success" href="products.html">Product List</a>
+    </div>
+  </div>
+</nav>
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow material-shadow">
+        <div class="card-body">
+          <h4 class="card-title mb-4">Edit Product</h4>
+          <form id="editProductForm">
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input type="text" class="form-control" id="prodName" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" class="form-control" id="prodPrice" required min="1">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Image URL</label>
+              <input type="text" class="form-control" id="prodImage">
+              <div class="form-text">URL to product image (optional)</div>
+            </div>
+            <button type="submit" class="btn btn-primary material-shadow w-100">Update Product</button>
+          </form>
+          <button class="btn btn-danger w-100 mt-3" id="deleteProductBtn">Delete Product</button>
+        </div>
+      </div>
+      <div id="editProductMsg" class="text-danger mt-2"></div>
+    </div>
+  </div>
+</div>
+<script src="js/products.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+  if(!isAdmin()){ window.location = "login.html"; }
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  let products = getProducts();
+  let prod = products.find(p => p.id === id);
+  if(!prod){
+    document.getElementById('editProductMsg').innerText = "Product not found!";
+    return;
+  }
+  document.getElementById('prodName').value = prod.name;
+  document.getElementById('prodPrice').value = prod.price;
+  document.getElementById('prodImage').value = prod.photo || "";
+
+  document.getElementById('editProductForm').onsubmit = function(e){
+    e.preventDefault();
+    prod.name = document.getElementById('prodName').value.trim();
+    prod.price = document.getElementById('prodPrice').value;
+    prod.photo = document.getElementById('prodImage').value.trim();
+    setProducts(products);
+    alert("Product updated!");
+    window.location = "products.html";
+  };
+
+  document.getElementById('deleteProductBtn').onclick = function(){
+    if(confirm("Are you sure to delete this product?")){
+      products = products.filter(p => p.id !== id);
+      setProducts(products);
+      alert("Product deleted.");
+      window.location = "products.html";
+    }
+  };
+});
+</script>
+</body>
+</html>
