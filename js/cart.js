@@ -22,7 +22,31 @@ function currentUser() {
 }
 
 function showSnackbar(msg) {
-  alert(msg);
+  // Create snackbar element if not exists
+  let snackbar = document.getElementById('snackbar');
+  if (!snackbar) {
+    snackbar = document.createElement('div');
+    snackbar.id = 'snackbar';
+    snackbar.style.cssText = `
+      visibility: hidden;
+      min-width: 250px;
+      margin-left: -125px;
+      background-color: #333;
+      color: #fff;
+      text-align: center;
+      border-radius: 2px;
+      padding: 16px;
+      position: fixed;
+      z-index: 1;
+      left: 50%;
+      bottom: 30px;
+      font-size: 17px;
+    `;
+    document.body.appendChild(snackbar);
+  }
+  snackbar.innerText = msg;
+  snackbar.style.visibility = 'visible';
+  setTimeout(function () { snackbar.style.visibility = 'hidden'; }, 3000);
 }
 
 function getCartForUser() {
@@ -37,17 +61,25 @@ function saveCartForUser(cart) {
   writeLS('cart_' + email, cart);
 }
 
-// Add to Cart
-function addToCart(productId) {
+// Add to Cart (Global function to be used by other pages)
+window.addToCart = function (productId) {
   productId = String(productId).trim();
 
   const cur = currentUserEmail();
   if (!cur) {
-    showSnackbar('Please login to add to cart');
+    alert('Please login to add to cart');
+    window.location.href = "login.html";
     return;
   }
 
-  const products = getProducts();
+  // We need to get products. If getProducts is not defined (e.g. products.js not loaded), we try to load from LS directly
+  let products = [];
+  if (typeof getProducts === 'function') {
+    products = getProducts();
+  } else {
+    products = JSON.parse(localStorage.getItem('products') || "[]");
+  }
+
   const prod = products.find(p => String(p.id) === productId);
 
   if (!prod) {
@@ -74,7 +106,7 @@ function removeFromCart(pid) {
 
   saveCartForUser(cart);
   renderCart();
-  showSnackbar('Removed');
+  showSnackbar('Item removed from cart');
 }
 
 // Update quantity
@@ -96,48 +128,80 @@ function updateQty(pid, qty) {
 
 // Checkout
 function checkout() {
-  if (!confirm("Place order?")) return;
+  const cart = getCartForUser();
+  if (cart.length === 0) {
+    showSnackbar("Your cart is empty!");
+    return;
+  }
 
+  if (!confirm("Proceed to checkout?")) return;
+
+  // Mock Checkout Process
+  // In a real app, this would redirect to payment
+  // Here we just clear cart and show success
   saveCartForUser([]);
   renderCart();
-  showSnackbar("Order placed — cart cleared");
+
+  // Create Order History (Mock)
+  const email = currentUserEmail();
+  let orders = readLS('orders_' + email) || [];
+  orders.push({
+    id: 'ord-' + Date.now(),
+    date: new Date().toLocaleDateString(),
+    items: cart,
+    total: document.getElementById('totalAmountDisplay') ? document.getElementById('totalAmountDisplay').innerText : '0'
+  });
+  writeLS('orders_' + email, orders);
+
+  alert("Order placed successfully! Thank you for shopping.");
 }
 
 // Render Cart
 function renderCart() {
+  const container = document.getElementById('cartContainer');
+  if (!container) return; // Not on cart page
+
   const cur = currentUser();
   if (!cur) {
-    window.location = 'index.html';
+    window.location = 'login.html';
     return;
   }
 
   const cart = getCartForUser();
-  const products = getProducts();
-  const container = document.getElementById('cartContainer');
+  // Get products from LS directly to avoid dependency issues if products.js not loaded
+  const products = JSON.parse(localStorage.getItem('products') || "[]");
 
   container.innerHTML = '';
 
   if (!cart.length) {
-    container.innerHTML = '<p>Your cart is empty.</p>';
+    container.innerHTML = `
+      <div class="text-center py-5">
+        <span class="material-icons text-muted" style="font-size: 64px;">shopping_cart_checkout</span>
+        <h3 class="mt-3 text-muted">Your cart is empty</h3>
+        <a href="products.html" class="btn btn-primary mt-3">Start Shopping</a>
+      </div>
+    `;
+    if (document.getElementById('totalAmountDisplay')) document.getElementById('totalAmountDisplay').innerText = '₹0';
     return;
   }
 
-  const table = document.createElement('table');
-  table.className = 'table';
+  const table = document.createElement('div');
+  table.className = 'table-responsive';
 
-  table.innerHTML = `
-    <thead>
-      <tr>
-        <th>Product</th>
-        <th>Price</th>
-        <th>Qty</th>
-        <th>Subtotal</th>
-        <th></th>
-      </tr>
-    </thead>
+  let html = `
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
   `;
 
-  const tbody = document.createElement('tbody');
   let total = 0;
 
   cart.forEach(item => {
@@ -147,36 +211,42 @@ function renderCart() {
     const subtotal = p.price * item.qty;
     total += subtotal;
 
-    const tr = document.createElement('tr');
+    let imgPath = p.photo
+      ? (p.photo.startsWith('data:image/') ? p.photo : p.photo)
+      : 'https://via.placeholder.com/50';
 
-    tr.innerHTML = `
-      <td>${p.name}</td>
-      <td>₹ ${p.price}</td>
-      <td>
-        <input type="number" min="1" value="${item.qty}" 
-               style="width:70px" 
-               onchange="updateQty('${p.id}', this.value)">
-      </td>
-      <td>₹ ${subtotal}</td>
-      <td>
-        <button class="btn btn-sm btn-danger" onclick="removeFromCart('${p.id}')">Remove</button>
-      </td>
+    html += `
+      <tr>
+        <td>
+          <div class="d-flex align-items-center">
+            <img src="${imgPath}" class="rounded me-3" width="50" height="50" style="object-fit:cover;">
+            <span class="fw-bold">${p.name}</span>
+          </div>
+        </td>
+        <td>₹${p.price}</td>
+        <td>
+          <input type="number" min="1" value="${item.qty}" 
+                 class="form-control form-control-sm qty-box" 
+                 onchange="updateQty('${p.id}', this.value)">
+        </td>
+        <td>₹${subtotal}</td>
+        <td>
+          <button class="btn btn-sm btn-outline-danger" onclick="removeFromCart('${p.id}')">
+            <span class="material-icons" style="font-size: 18px; vertical-align: middle;">delete</span>
+          </button>
+        </td>
+      </tr>
     `;
-
-    tbody.appendChild(tr);
   });
 
-  table.appendChild(tbody);
-
-  const foot = document.createElement('div');
-  foot.className = 'mt-3';
-  foot.innerHTML = `
-    <h5>Total: ₹ ${total}</h5>
-    <button class="btn btn-success" onclick="checkout()">Checkout</button>
-  `;
+  html += `</tbody></table>`;
+  table.innerHTML = html;
 
   container.appendChild(table);
-  container.appendChild(foot);
+
+  if (document.getElementById('totalAmountDisplay')) {
+    document.getElementById('totalAmountDisplay').innerText = '₹' + total;
+  }
 }
 
 document.addEventListener("DOMContentLoaded", renderCart);

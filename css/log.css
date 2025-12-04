@@ -1,0 +1,264 @@
+/* --------------------------------------------------
+   Material Shadow
+---------------------------------------------------*/
+.material-shadow {
+  box-shadow: 0 3px 10px 2px rgba(60, 60, 60, 0.19),
+              0 2px 4px rgba(60, 60, 60, 0.23) !important;
+}
+
+/* --------------------------------------------------
+   LOGIN CARD
+---------------------------------------------------*/
+.card.material-shadow {
+  border-radius: 17px;
+  border: none;
+  background: #ffffff;
+  padding: 2rem;
+  transition: transform 0.13s ease, box-shadow 0.13s ease;
+}
+
+.card.material-shadow:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 4px 24px rgba(77,80,222,0.15), 
+              0 2px 8px rgba(60, 60, 60, 0.17);
+}
+
+/* --------------------------------------------------
+   LOGIN TITLE
+---------------------------------------------------*/
+.card h4 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #3a3655;
+}
+
+/* Material icon color */
+.material-icons {
+  vertical-align: middle;
+  color: #53389e;
+  font-size: 32px;
+}
+
+/* --------------------------------------------------
+   FORM INPUTS
+---------------------------------------------------*/
+.form-label {
+  font-weight: 500;
+  color: #56359e;
+  margin-bottom: 0.4rem;
+}
+
+.form-control {
+  border-radius: 11px;
+  border: 1.5px solid #e8eaf6;
+  font-size: 1.07rem;
+  padding: 10px 14px;
+  transition: 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #aa9dfc;
+  box-shadow: 0 2px 7px rgba(67,113,186,0.15);
+}
+
+/* Placeholder style */
+::placeholder {
+  color: #ada8c7;
+}
+
+/* --------------------------------------------------
+   LOGIN BUTTON
+---------------------------------------------------*/
+.btn-primary.material-shadow {
+  background: linear-gradient(93deg, #082032 68%, #355c7d 100%);
+  border: none;
+  color: #fff;
+  border-radius: 24px !important;
+  padding: 12px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  box-shadow: 0 2px 7px rgba(67,113,186,0.13);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-primary.material-shadow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 3px 9px rgba(67,113,186,0.25);
+}
+
+/* Remove button focus outline */
+.btn:focus, .btn:active {
+  outline: none !important;
+  box-shadow: 0 2px 7px rgba(67,113,186,0.14) !important;
+}
+
+/* --------------------------------------------------
+   ERROR MESSAGE
+---------------------------------------------------*/
+#loginMsg {
+  font-size: 1.08em;
+  color: #e63946;
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+---------------------------------------------------*/
+@media (max-width: 576px) {
+  .card.material-shadow {
+    padding: 1.5rem;
+  }
+
+  .btn-primary.material-shadow {
+    padding: 10px;
+  }
+}
+/* --------------------------------------------------
+   GLOBAL
+---------------------------------------------------*/
+body {
+  background: linear-gradient(135deg, #dcd6ff 0%, #f7f8ff 60%, #e5eaff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* --------------------------------------------------
+   LOGIN CARD - GLASS + MATERIAL
+---------------------------------------------------*/
+.card.material-shadow {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+
+  box-shadow:
+    0 10px 35px rgba(77, 80, 222, 0.12),
+    0 4px 12px rgba(50, 50, 60, 0.1);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card.material-shadow:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 20px 45px rgba(77, 80, 222, 0.18),
+    0 8px 20px rgba(50, 50, 60, 0.15);
+}
+
+/* --------------------------------------------------
+   TITLE + ICON
+---------------------------------------------------*/
+.card h4 {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  color: #2d2658;
+  font-size: 1.6rem;
+}
+
+.material-icons {
+  vertical-align: middle;
+  color: #6246ea;
+  font-size: 34px;
+}
+
+/* --------------------------------------------------
+   INPUTS (Floating Glow Style)
+---------------------------------------------------*/
+.form-label {
+  font-weight: 500;
+  color: #4c3d91;
+}
+
+.form-control {
+  border-radius: 14px;
+  border: 1.7px solid #e7e3fa;
+  padding: 10px 14px;
+  font-size: 1.1rem;
+  background: #ffffff;
+  transition: 0.25s ease;
+}
+
+.form-control:focus {
+  border-color: #866bfc;
+  box-shadow: 0 0 0 4px rgba(134, 107, 252, 0.22);
+}
+
+/* Placeholder */
+::placeholder {
+  color: #b7b3d1;
+  font-weight: 300;
+}
+
+/* --------------------------------------------------
+   LOGIN BUTTON (Animated Premium)
+---------------------------------------------------*/
+.btn-primary.material-shadow {
+  background: linear-gradient(135deg, #4437c5, #6d5dfc);
+  border: none;
+  color: #fff;
+  border-radius: 25px !important;
+  padding: 14px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: 0.25s ease;
+  box-shadow: 
+    0 4px 12px rgba(68, 55, 197, 0.25),
+    inset 0 0 0 0 rgba(255, 255, 255, 0.25);
+}
+
+.btn-primary.material-shadow:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 6px 18px rgba(68, 55, 197, 0.33),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.btn-primary.material-shadow:active {
+  transform: scale(0.96);
+}
+
+/* Remove outline */
+.btn:focus, .btn:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------
+   ERROR MESSAGE
+---------------------------------------------------*/
+#loginMsg {
+  font-size: 1.05rem;
+  color: #e63946;
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------
+   REGISTER LINK
+---------------------------------------------------*/
+.card a {
+  color: #4e3cd7;
+  font-weight: 500;
+}
+
+.card a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------
+   RESPONSIVE
+---------------------------------------------------*/
+@media (max-width: 576px) {
+  .card.material-shadow {
+    padding: 1.5rem;
+  }
+
+  .btn-primary.material-shadow {
+    padding: 12px;
+  }
+}
