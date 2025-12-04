@@ -1,289 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>DressShop - Home</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- Bootstrap & Icons -->
+  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Material Icons -->
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- AOS Animation -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/main.css">
 
   <style>
-    body {
-      font-family: 'Poppins', sans-serif;
-      background: #f8f9fa;
-    }
-
-    /* HERO SECTION */
+    /* Page specific styles */
     .hero {
+      position: relative;
+      height: 500px;
       background: url('https://images.pexels.com/photos/2983464/pexels-photo-2983464.jpeg') center/cover no-repeat;
-      height: 350px;
-      border-radius: 20px;
+      border-radius: 24px;
+      margin-top: 20px;
+      overflow: hidden;
       display: flex;
       align-items: center;
-      padding-left: 40px;
-      color: white;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
-    }
-    .hero h1 { font-size: 48px; font-weight: bold; }
-    .hero p { font-size: 18px; opacity: 0.9; }
-
-    /* CATEGORY BOX */
-    .category-box {
-      background: white;
-      border-radius: 18px;
-      padding: 25px;
-      text-align: center;
-      transition: 0.3s;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.1);
-    }
-    .category-box:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    }
-    .category-box span {
-      font-size: 45px;
-      margin-bottom: 10px;
-      color: #e84393;
+      padding-left: 60px;
+      box-shadow: var(--shadow-lg);
     }
 
-    /* PRODUCT CARDS */
-    .product-card img {
+    .hero::before {
+      content: "";
+      position: absolute;
+      height: 100%;
       width: 100%;
-      height: 250px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .product-card {
-      border-radius: 15px;
-      background: white;
-      transition: 0.3s ease;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.1);
-    }
-    .product-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.1) 100%);
     }
 
-    /* WHY CHOOSE US */
-    .why-box {
-      padding: 20px;
-      background: white;
-      border-radius: 18px;
-      text-align: center;
-      box-shadow: 0 5px 14px rgba(0,0,0,0.1);
-    }
-    .why-box span {
-      font-size: 40px;
-      color: #0984e3;
+    .hero-content {
+      position: relative;
+      color: #fff;
+      max-width: 500px;
+      z-index: 2;
     }
 
-    /* TESTIMONIAL CARDS */
-    .testimony {
-      background: white;
-      border-radius: 18px;
-      padding: 25px;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.1);
-    }
-
-    /* NEWSLETTER */
-    .newsletter {
-      background: linear-gradient(135deg, #d63031, #e84393);
-      padding: 40px;
+    .category-box {
+      padding: 40px 20px;
+      background: var(--surface-color);
       border-radius: 20px;
-      color: white;
       text-align: center;
+      transition: 0.35s;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
     }
-    .newsletter input {
-      border-radius: 10px;
-      padding: 10px;
-      border: none;
-      width: 60%;
-      max-width: 400px;
-      margin-right: 10px;
+
+    .category-box:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-md);
+      background: var(--primary-color);
+      color: white;
+    }
+
+    .category-box .material-icons {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    .category-box:hover .material-icons {
+      color: white;
+    }
+
+    .newsletter {
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+      border-radius: 25px;
+      padding: 60px;
+      color: #fff;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
     }
   </style>
 </head>
+
 <body>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <!-- ================= NAVBAR ================= -->
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="material-icons me-2 text-primary-custom">shopping_bag</span> DressShop
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="products.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="cart.html"><span
+                class="material-icons">shopping_cart</span></a></li>
+          <li class="nav-item" id="authLink">
+            <!-- JS will populate this -->
+          </li>
+          <li class="nav-item ms-2">
+            <button id="darkModeBtn" class="btn btn-sm btn-outline-secondary rounded-circle p-1"
+              style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;">
+              <span class="material-icons" style="font-size: 20px;">dark_mode</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Status text -->
+  <div class="container mt-3">
+    <div id="statusText" class="text-center h5"></div>
+  </div>
+
+  <!-- ================= HERO ================= -->
   <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="index.html">
-      <span class="material-icons m-1">shopping_bag</span> 
-      <strong>DressShop</strong>
-    </a>
-    <div>
-      <a class="btn btn-outline-dark me-2" href="products.html">
-        <span class="material-icons">storefront</span> Products
-      </a>
-      <a class="btn btn-primary" href="cart.html">
-        <span class="material-icons">shopping_cart</span> Cart
-      </a>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<div class="container mt-4">
-  <div class="hero">
-    <div>
-      <h1>Upgrade Your Style</h1>
-      <p>Trendy dresses, premium quality, best prices.</p>
-      <a href="products.html" class="btn btn-light mt-3 px-4 py-2">Shop Now</a>
-    </div>
-  </div>
-</div>
-
-<!-- CATEGORIES -->
-<div class="container my-5">
-  <h3 class="mb-4">Shop by Category</h3>
-  <div class="row g-4">
-    <div class="col-md-3">
-      <div class="category-box">
-        <span class="material-icons">female</span>
-        <h5>Women's Dresses</h5>
-      </div>
-    </div>
-
-    <div class="col-md-3">
-      <div class="category-box">
-        <span class="material-icons">checkroom</span>
-        <h5>Party Wear</h5>
-      </div>
-    </div>
-
-    <div class="col-md-3">
-      <div class="category-box">
-        <span class="material-icons">shopping_bag</span>
-        <h5>Handbags</h5>
-      </div>
-    </div>
-
-    <div class="col-md-3">
-      <div class="category-box">
-        <span class="material-icons">star</span>
-        <h5>Trending</h5>
+    <div class="hero" data-aos="fade-up">
+      <div class="hero-content">
+        <h1>Upgrade Your Style</h1>
+        <p>Trendy dresses, premium quality, best prices.</p>
+        <button class="btn btn-light mt-3 px-4 py-2">Shop Now</button>
       </div>
     </div>
   </div>
-</div>
 
-<!-- FEATURED PRODUCTS -->
-<div class="container my-5">
-  <h3 class="mb-4">Featured Products</h3>
-  <div class="row" id="homeProductList"></div>
-</div>
-
-<!-- WHY CHOOSE US -->
-<div class="container my-5">
-  <h3 class="mb-4">Why Choose Us?</h3>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="why-box">
-        <span class="material-icons">local_shipping</span>
-        <h5>Fast Delivery</h5>
-        <p>Get your products delivered within 2–4 days.</p>
+  <!-- ================= CATEGORIES ================= -->
+  <div class="container my-5">
+    <h3 class="mb-4">Shop by Category</h3>
+    <div class="row g-4">
+      <div class="col-md-3">
+        <div class="category-box"><span class="material-icons">female</span>
+          <h5>Women's Dresses</h5>
+        </div>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="why-box">
-        <span class="material-icons">verified</span>
-        <h5>Premium Quality</h5>
-        <p>Quality checked fabrics & trusted brands.</p>
+      <div class="col-md-3">
+        <div class="category-box"><span class="material-icons">checkroom</span>
+          <h5>Party Wear</h5>
+        </div>
       </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="why-box">
-        <span class="material-icons">support_agent</span>
-        <h5>24/7 Support</h5>
-        <p>Customer support ready to assist anytime.</p>
+      <div class="col-md-3">
+        <div class="category-box"><span class="material-icons">shopping_bag</span>
+          <h5>Handbags</h5>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="category-box"><span class="material-icons">star</span>
+          <h5>Trending</h5>
+        </div>
       </div>
     </div>
   </div>
-</div>
 
-<!-- TESTIMONIALS -->
-<div class="container my-5">
-  <h3 class="mb-4">Customer Reviews</h3>
-  <div class="row g-4">
-    <div class="col-md-4">
-      <div class="testimony">
-        <p>“Amazing quality and fast delivery. Loved the design!”</p>
-        <strong>- Anika</strong>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="testimony">
-        <p>“Good prices and a great variety of styles.”</p>
-        <strong>- Meera</strong>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="testimony">
-        <p>“Best shopping experience! I keep coming back.”</p>
-        <strong>- Riya</strong>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- NEWSLETTER -->
-<div class="container my-5">
-  <div class="newsletter">
-    <h3>Join Our Newsletter</h3>
-    <p>Get updates on latest fashion trends & exclusive discounts.</p>
-    <div class="mt-3">
-      <input type="email" placeholder="Enter your email">
+  <!-- ================= NEWSLETTER ================= -->
+  <div class="container my-5">
+    <div class="newsletter">
+      <h3>Join Our Newsletter</h3>
+      <p>Get updates on latest fashion trends & discounts.</p>
+      <input type="email" placeholder="Enter email" class="form-control w-50 mx-auto mb-3">
       <button class="btn btn-dark px-4 py-2">Subscribe</button>
     </div>
   </div>
-</div>
 
-<!-- FOOTER -->
-<footer class="bg-light text-center py-3 mt-5 shadow-sm">
-  <p class="mb-0">&copy; 2025 DressShop. All Rights Reserved.</p>
-</footer>
+  <!-- ================= FOOTER ================= -->
+  <footer class="text-center shadow-sm">
+    <p class="mb-0">&copy; 2025 DressShop. All Rights Reserved.</p>
+  </footer>
 
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
 
-<!-- LOAD JS -->
-<script src="js/cart.js"></script>
-<script src="js/products.js"></script>
+  <script>
+    AOS.init({ duration: 900 });
 
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-  let products = getProducts();
-  let container = document.getElementById("homeProductList");
-  container.innerHTML = "";
+    /* ================= DARK MODE ================= */
+    const darkBtn = document.getElementById("darkModeBtn");
 
-  if(products.length === 0){
-    container.innerHTML = "<p>No products added yet.</p>";
-    return;
-  }
+    darkBtn.onclick = () => {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("darkMode", document.body.classList.contains("dark"));
+    };
 
-  products.slice(0,4).forEach(p => {
-    container.innerHTML += `
-      <div class="col-md-3 mb-4">
-        <div class="card product-card p-2">
-          <img src="${p.photo || 'https://via.placeholder.com/300x300?text=No+Image'}">
-          <div class="card-body">
-            <h5>${p.name}</h5>
-            <p class="text-muted">₹${p.price}</p>
-            <button class="btn btn-dark w-100" onclick="addToCart('${p.id}')">
-              <span class="material-icons">add_shopping_cart</span> Add to Cart
-            </button>
-          </div>
-        </div>
-      </div>`;
-  });
-});
-</script>
+    if (localStorage.getItem("darkMode") === "true") {
+      document.body.classList.add("dark");
+    }
+
+    /* ================= LOGIN / LOGOUT ================= */
+    const authLink = document.getElementById("authLink");
+    const statusText = document.getElementById("statusText");
+
+    function updateUI() {
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (user) {
+        authLink.innerHTML = `<button class="btn btn-sm btn-outline-danger ms-2" onclick="logout()">Logout</button>`;
+        if (statusText) statusText.innerHTML = "You are logged in as " + user.email;
+      } else {
+        authLink.innerHTML = `<a href="login.html" class="btn btn-sm btn-primary ms-2">Login</a>`;
+        if (statusText) statusText.innerHTML = "You are logged out!";
+      }
+    }
+
+    /* Logout */
+    function logout() {
+      localStorage.removeItem('currentUser');
+      updateUI();
+    }
+
+    updateUI();
+
+    /* ================= RIPPLE EFFECT ================= */
+    document.querySelectorAll("button").forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        const circle = document.createElement("span");
+        circle.classList.add("ripple");
+
+        const x = e.clientX - e.target.offsetLeft;
+        const y = e.clientY - e.target.offsetTop;
+
+        circle.style.left = x + "px";
+        circle.style.top = y + "px";
+
+        this.appendChild(circle);
+
+        setTimeout(() => circle.remove(), 600);
+      });
+    });
+  </script>
 
 </body>
+
 </html>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <title>Add Product - DressShop Admin</title>
@@ -7,7 +8,7 @@
   <!-- Bootstrap 5 and Material Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/main.css">
   <style>
     #imgPreview {
       display: block;
@@ -20,93 +21,118 @@
     }
   </style>
 </head>
+
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-light shadow-md">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="index.html">
-      <span class="material-icons m-1">shopping_bag</span> DressShop
-    </a>
-    <div>
-      <a class="btn btn-success" href="products.html">Product List</a>
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="material-icons me-2 text-primary-custom">shopping_bag</span> DressShop Admin
+      </a>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-primary" href="products.html">View Products</a>
+        <button onclick="logout()" class="btn btn-outline-danger">Logout</button>
+      </div>
     </div>
-  </div>
-</nav>
-<div class="container py-4">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card shadow material-shadow">
-        <div class="card-body">
-          <h4 class="card-title mb-4">Add Product</h4>
-          <form id="addProductForm" autocomplete="off" enctype="multipart/form-data">
-            <div class="mb-3 text-center">
-              <img id="imgPreview" src="https://via.placeholder.com/170x170?text=No+Image" alt="preview" />
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Name</label>
-              <input type="text" class="form-control" id="prodName" required>
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Price</label>
-              <input type="number" class="form-control" id="prodPrice" required min="1">
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Upload Product Image</label>
-              <input type="file" accept="image/*" class="form-control" id="prodImageFile">
-              <div class="form-text">Choose an image from your computer (optional)</div>
-            </div>
-            <button type="submit" class="btn btn-primary material-shadow w-100 mt-2">Add Product</button>
-          </form>
+  </nav>
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card shadow-lg glass-card fade-in">
+          <div class="card-body p-5">
+            <h3 class="card-title mb-4 fw-bold text-center">Add New Product</h3>
+            <form id="addProductForm" autocomplete="off" enctype="multipart/form-data">
+              <div class="row">
+                <div class="col-md-4 text-center mb-3">
+                  <div class="mb-2">
+                    <img id="imgPreview" src="https://via.placeholder.com/200x200?text=Preview"
+                      class="img-fluid rounded shadow-sm" style="max-height: 200px; object-fit: cover;" alt="preview" />
+                  </div>
+                  <label class="btn btn-sm btn-primary w-100 mt-2">
+                    Upload Image <input type="file" accept="image/*" id="prodImageFile" hidden>
+                  </label>
+                </div>
+                <div class="col-md-8">
+                  <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="prodName" placeholder="Product Name" required>
+                    <label for="prodName">Product Name</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <input type="number" class="form-control" id="prodPrice" placeholder="Price" required min="1">
+                    <label for="prodPrice">Price (₹)</label>
+                  </div>
+                  <div class="form-floating mb-3">
+                    <select class="form-select" id="prodCategory">
+                      <option value="Women">Women</option>
+                      <option value="Men">Men</option>
+                      <option value="Kids">Kids</option>
+                      <option value="Accessories">Accessories</option>
+                    </select>
+                    <label for="prodCategory">Category</label>
+                  </div>
+                  <button type="submit" class="btn btn-success w-100 py-3 material-shadow">Add Product</button>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
-      <div id="addProductMsg" class="text-danger mt-2"></div>
     </div>
   </div>
-</div>
-<script src="js/products.js"></script>
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-  if(!isAdmin()){ window.location = "login.html"; }
 
-  // Image preview & file handling
-  let imgBase64 = '';
-  const fileInput = document.getElementById('prodImageFile');
-  const imgPreview = document.getElementById('imgPreview');
-  fileInput.addEventListener('change', function(e){
-    const file = this.files[0];
-    if(file){
-      const reader = new FileReader();
-      reader.onload = function(evt){
-        imgBase64 = evt.target.result;
-        imgPreview.src = imgBase64;
+  <script src="js/products.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (!isAdmin()) { window.location = "login.html"; }
+
+      // Image preview & file handling
+      let imgBase64 = '';
+      const fileInput = document.getElementById('prodImageFile');
+      const imgPreview = document.getElementById('imgPreview');
+
+      fileInput.addEventListener('change', function (e) {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (evt) {
+            imgBase64 = evt.target.result;
+            imgPreview.src = imgBase64;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      document.getElementById('addProductForm').onsubmit = function (e) {
+        e.preventDefault();
+        const name = document.getElementById('prodName').value.trim();
+        const price = document.getElementById('prodPrice').value;
+        const category = document.getElementById('prodCategory').value;
+
+        if (!name || !price) {
+          alert("Name and price are required.");
+          return;
+        }
+
+        let products = getProducts();
+        const id = "p" + Date.now();
+        products.push({
+          id,
+          name,
+          price,
+          category,
+          photo: imgBase64
+        });
+        setProducts(products);
+        alert("Product added successfully!");
+        window.location = "admin-products.html";
       };
-      reader.readAsDataURL(file);
-    } else {
-      imgBase64 = '';
-      imgPreview.src = "https://via.placeholder.com/170x170?text=No+Image";
-    }
-  });
-
-  document.getElementById('addProductForm').onsubmit = function(e){
-    e.preventDefault();
-    const name = document.getElementById('prodName').value.trim();
-    const price = document.getElementById('prodPrice').value;
-    if(!name || !price) {
-      document.getElementById("addProductMsg").innerText = "Name and price are required.";
-      return;
-    }
-    let products = getProducts();
-    const id = "p" + Date.now();
-    products.push({
-      id,
-      name,
-      price,
-      photo: imgBase64 // base64 string or "" if not set
     });
-    setProducts(products);
-    alert("Product added!");
-    window.location = "products.html";
-  };
-});
-</script>
+
+    function logout() {
+      localStorage.removeItem('currentUser');
+      window.location = "login.html";
+    }
+  </script>
 </body>
+
 </html>
